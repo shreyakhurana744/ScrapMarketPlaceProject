@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScrapRate — Transparent Weekly Scrap Rates</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <!-- Chart.js loaded from CDN (no frontend build step) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="/static/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <div class="brand-icon" aria-hidden="true">♻️</div>
+        <div>
+          <div class="brand-title">ScrapRate</div>
+          <div class="brand-subtitle">Transparent Weekly Scrap Rates for Societies &amp; Offices</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="/admin" class="nav-link">Admin Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="top-meta-bar">
+      <div class="sample-badge" id="sample-data-banner">
+        <span>ℹ️ Sample Data:</span>
+        <span>Illustrative weekly rates (INR/kg) for demonstration</span>
+      </div>
+      <div class="last-updated" id="last-updated-badge">
+        Last updated: Loading...
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- Left Column: Weekly Rate Card Table -->
+      <section class="card" aria-labelledby="rate-card-heading">
+        <div class="card-header">
+          <h1 class="card-title" id="rate-card-heading">Weekly Rate Card</h1>
+          <span class="card-hint">Click any category row to view its 8-week trend</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="rate-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Current Rate</th>
+                <th>vs Last Week</th>
+              </tr>
+            </thead>
+            <tbody id="rate-table-body">
+              <tr>
+                <td colspan="3">Loading current rates...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right Column: Rate History Chart + Scrap Value Calculator -->
+      <div class="right-column">
+        <section class="card" aria-labelledby="history-heading">
+          <div class="card-header">
+            <h2 class="card-title" id="history-heading">Rate History</h2>
+            <span class="card-hint" id="chart-category-label">Select a category</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="rate-history-chart"></canvas>
+          </div>
+          <p class="chart-summary" id="chart-summary">
+            Click any category on the rate card to inspect weekly price movements.
+          </p>
+        </section>
+
+        <section class="card" aria-labelledby="calculator-heading">
+          <div class="card-header">
+            <h2 class="card-title" id="calculator-heading">Scrap Value Calculator</h2>
+            <span class="card-hint">Quick society &amp; office estimate</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="calc-category">Scrap Category</label>
+            <select id="calc-category" class="form-control"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="calc-weight">Estimated Weight (kg)</label>
+            <input
+              id="calc-weight"
+              type="number"
+              class="form-control"
+              min="0"
+              step="0.5"
+              value="25"
+              placeholder="e.g., 25"
+            />
+          </div>
+
+          <div class="estimate-box">
+            <div class="estimate-label">Estimated Payout</div>
+            <div class="estimate-amount" id="calc-result">₹0.00</div>
+            <div class="estimate-breakdown" id="calc-breakdown">Select a category and enter weight</div>
+          </div>
+
+          <p class="pickup-note">
+            <strong>Note:</strong> Final payment is based on actual digital weighing at pickup.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    ScrapRate &bull; Module 1 of Society &amp; Office Scrap Marketplace (India) &bull; Sample data displayed for demonstration
+  </footer>
+</body>
+</html>
+

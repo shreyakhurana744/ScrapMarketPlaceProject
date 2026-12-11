@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — ScrapRate</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script src="/static/js/admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <div class="brand-icon" aria-hidden="true">♻️</div>
+        <div>
+          <div class="brand-title">ScrapRate Admin</div>
+          <div class="brand-subtitle">Publish &amp; Update Weekly Scrap Rates</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">Public Rate Card</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Password Login View -->
+    <section id="login-section" class="card login-card">
+      <div class="card-header">
+        <h1 class="card-title">Admin Sign In</h1>
+      </div>
+      <p class="card-hint" style="margin-bottom: 14px;">
+        Enter the admin password configured via <code>ADMIN_PASSWORD</code> (default: <code>admin123</code> in dev).
+      </p>
+      <div id="login-alert" class="alert alert-error hidden"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="admin-password">Admin Password</label>
+          <input
+            id="admin-password"
+            type="password"
+            class="form-control"
+            placeholder="Enter admin password"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Unlock Admin Panel
+        </button>
+      </form>
+    </section>
+
+    <!-- Authenticated Admin Dashboard -->
+    <section id="dashboard-section" class="admin-shell hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h1 class="card-title">Manage Weekly Rates</h1>
+            <p class="card-hint" id="latest-week-info">Loading latest published week...</p>
+          </div>
+          <button type="button" id="logout-btn" class="btn btn-danger-outline">
+            Sign Out
+          </button>
+        </div>
+
+        <div class="mode-bar">
+          <button type="button" id="mode-add-btn" class="btn btn-secondary active-mode">
+            + Add New Week's Rates
+          </button>
+          <button type="button" id="mode-edit-btn" class="btn btn-secondary">
+            Edit Latest Week's Rates
+          </button>
+        </div>
+
+        <div id="admin-alert" class="alert hidden"></div>
+
+        <form id="rates-form">
+          <div class="form-group">
+            <label class="form-label" for="week-start-date">Week Start Date (Monday)</label>
+            <input
+              id="week-start-date"
+              type="date"
+              class="form-control"
+              required
+            />
+          </div>
+
+          <div class="table-wrap" style="margin-bottom: 16px;">
+            <table class="rate-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Latest Rate (₹/kg)</th>
+                  <th>New / Updated Rate (₹/kg)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-rates-tbody">
+                <tr>
+                  <td colspan="3">Loading categories...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <button type="submit" id="save-rates-btn" class="btn btn-primary">
+            Save Weekly Rates
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+

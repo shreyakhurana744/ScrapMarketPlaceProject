@@ -1,0 +1,2 @@
+"""ScrapRate application package."""
+
